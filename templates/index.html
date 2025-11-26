@@ -1,75 +1,265 @@
-{% extends 'base.html' %} {% block content %}
-<h1 style="text-align: center;"> Emotion Based Music Player</h1>
-<div style="justify-content:center; display:flex; margin:30px;">
+{% extends 'base.html' %}
 
-    <button type="button" id="btn" >Click Me!</button>
-	<div id="video">
-
-	</div>
-</div>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!--      <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">-->
-    <style>
-    html{
-    overflow:hidden;
-    }
-        .foo{
-    background-image: linear-gradient(#88F5FE, #6EBAFE);
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 10rem;
-    }
-    .flex{
-    color:#191970;
-    display:flex;
-    flex-direction:row;
-    justify-content:space-around;
-    font-size:1.2rem;
-    .column{
-    display:flex;
-    justify-content:space-around;
-
-    }
-    </style>
-</head>
-<body>
-    <div class="foo">
-        <div class="flex">
-            <div class="column">
-                <h4>Contact Us</h4>
-                <p style="color:#191970;">Phone Number: 9845678900</p>
-                <p style="color:#191970;">Email : asmita.poudel117@gmail.com</p>
-            </div>
-            <div class="column">
-            <h4>Address</h4>
-                <p style="color:#191970;">Chyasal, Lalitpur</p>
-            </div>
-            <div class="column">
-                <h4>Social Networks</h4>
-                <a href="https://www.facebook.com/"><img  src="static/facebook.png" alt="facebook" height="30vw" width="auto;"></a>
-                <a href=https://www.instagram.com/><img  src="static/Insta.png" alt="Instagram"  height="30vw" width="auto;"></a>
-                <a href=https://www.google.com/><img  src="static/google.png" alt="Google" height="30vw" width="auto;"></a>
+{% block content %}
+<div class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">🎵 Emotion-Based Music Player</h1>
+        <p class="lead mb-5">Experience music that matches your emotions through AI-powered facial recognition</p>
+        
+        <div class="emotion-controls mb-4">
+            <button id="startBtn" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-play"></i> Start Detection
+            </button>
+            <button id="stopBtn" class="btn btn-secondary btn-lg" disabled>
+                <i class="fas fa-stop"></i> Stop Detection
+            </button>
+        </div>
+        
+        <div id="status" class="alert alert-info" style="display: none;">
+            <span id="statusText">Ready to start emotion detection...</span>
+        </div>
+        
+        <div id="videoContainer" class="video-container">
+            <div id="placeholder" class="video-placeholder">
+                <i class="fas fa-camera fa-3x mb-3"></i>
+                <p>Click "Start Detection" to begin</p>
+                <small class="text-muted">Make sure your camera is connected and permissions are granted</small>
             </div>
         </div>
     </div>
-<!--<script src="{{url_for('static', filename='app.js')}}"></script>-->
-	<script>
+</div>
 
-		document.querySelector('#btn').addEventListener('click',()=>{
-				console.log('Opening')
-				document.querySelector('#video').innerHTML = `<img id="img" class="display"  src="{{url_for('video')}}">`
-				document.getElementById('btn').style.display='none';
-		});
+<div class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-brain fa-2x mb-3 text-primary"></i>
+                    <h5>AI-Powered Detection</h5>
+                    <p>Advanced deep learning model recognizes 7 different emotions in real-time</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-music fa-2x mb-3 text-success"></i>
+                    <h5>Smart Playlist</h5>
+                    <p>Automatically plays music that matches your current emotional state</p>
+                </div>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-card">
+                    <i class="fas fa-video fa-2x mb-3 text-info"></i>
+                    <h5>Real-Time Processing</h5>
+                    <p>Live video feed with instant emotion recognition and visualization</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-	</script>
-</body>
-</html>
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
 
+.video-container {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
 
+.video-placeholder {
+    padding: 60px 20px;
+    color: rgba(255,255,255,0.8);
+}
+
+#videoFeed {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.emotion-controls .btn {
+    min-width: 150px;
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.features-section {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.feature-card {
+    padding: 30px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.alert {
+    border-radius: 25px;
+    border: none;
+    font-weight: 500;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 0;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .emotion-controls .btn {
+        min-width: 120px;
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+<script>
+class EmotionDetector {
+    constructor() {
+        this.isDetecting = false;
+        this.startBtn = document.getElementById('startBtn');
+        this.stopBtn = document.getElementById('stopBtn');
+        this.status = document.getElementById('status');
+        this.statusText = document.getElementById('statusText');
+        this.videoContainer = document.getElementById('videoContainer');
+        this.placeholder = document.getElementById('placeholder');
+        
+        this.setupEventListeners();
+    }
+    
+    setupEventListeners() {
+        this.startBtn.addEventListener('click', () => this.startDetection());
+        this.stopBtn.addEventListener('click', () => this.stopDetection());
+    }
+    
+    async startDetection() {
+        try {
+            this.updateStatus('Starting camera...', 'info');
+            
+            // Start detection on server
+            const response = await fetch('/start_detection', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                this.isDetecting = true;
+                this.startBtn.disabled = true;
+                this.stopBtn.disabled = false;
+                
+                // Show video feed
+                this.showVideoFeed();
+                this.updateStatus('Emotion detection active - Music will start after 10 seconds', 'success');
+            } else {
+                throw new Error(result.message || 'Failed to start detection');
+            }
+            
+        } catch (error) {
+            console.error('Detection start failed:', error);
+            this.updateStatus(`Error: ${error.message}`, 'danger');
+        }
+    }
+    
+    async stopDetection() {
+        try {
+            const response = await fetch('/stop_detection', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            
+            const result = await response.json();
+            
+            this.isDetecting = false;
+            this.startBtn.disabled = false;
+            this.stopBtn.disabled = true;
+            
+            this.hideVideoFeed();
+            this.updateStatus('Detection stopped', 'secondary');
+            
+        } catch (error) {
+            console.error('Detection stop failed:', error);
+            this.updateStatus(`Error: ${error.message}`, 'danger');
+        }
+    }
+    
+    showVideoFeed() {
+        this.placeholder.style.display = 'none';
+        
+        const videoFeed = document.createElement('img');
+        videoFeed.id = 'videoFeed';
+        videoFeed.src = '/video';
+        videoFeed.alt = 'Live Video Feed';
+        
+        this.videoContainer.appendChild(videoFeed);
+    }
+    
+    hideVideoFeed() {
+        const videoFeed = document.getElementById('videoFeed');
+        if (videoFeed) {
+            videoFeed.remove();
+        }
+        
+        this.placeholder.style.display = 'block';
+        this.placeholder.innerHTML = `
+            <i class="fas fa-camera fa-3x mb-3"></i>
+            <p>Click "Start Detection" to begin</p>
+            <small class="text-muted">Make sure your camera is connected and permissions are granted</small>
+        `;
+    }
+    
+    updateStatus(message, type = 'info') {
+        this.statusText.textContent = message;
+        this.status.className = `alert alert-${type}`;
+        this.status.style.display = 'block';
+        
+        // Auto-hide after 5 seconds for non-error messages
+        if (type !== 'danger') {
+            setTimeout(() => {
+                if (this.status.style.display !== 'none') {
+                    this.status.style.display = 'none';
+                }
+            }, 5000);
+        }
+    }
+}
+
+// Initialize the emotion detector when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new EmotionDetector();
+});
+</script>
 {% endblock %}
